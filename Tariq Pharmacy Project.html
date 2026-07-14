@@ -1,0 +1,1108 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Care Pharma Pro</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#07111f;
+background-image:
+radial-gradient(circle at top left, rgba(0,255,170,0.15), transparent 30%),
+radial-gradient(circle at bottom right, rgba(0,180,255,0.12), transparent 30%);
+color:#fff;
+overflow-x:hidden;
+}
+
+/* CURSOR LIGHT */
+.cursor-light{
+position:fixed;
+width:300px;
+height:300px;
+background:radial-gradient(circle,rgba(0,255,200,0.25),transparent 70%);
+pointer-events:none;
+border-radius:50%;
+transform:translate(-50%,-50%);
+z-index:1;
+}
+
+/* TOP BAR */
+.top-bar{
+background:#00b894;
+color:#fff;
+padding:10px 8%;
+display:flex;
+justify-content:space-between;
+font-size:14px;
+}
+
+/* NAVBAR */
+.navbar{
+position:sticky;
+top:0;
+z-index:1000;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 8%;
+background:rgba(8,15,30,0.7);
+backdrop-filter:blur(15px);
+box-shadow:0 5px 20px rgba(0,0,0,0.08);
+}
+
+.logo{
+font-size:30px;
+font-weight:700;
+color:#00b894;
+}
+
+.nav-links{
+display:flex;
+list-style:none;
+gap:35px;
+}
+
+.nav-links li{
+position:relative;
+cursor:pointer;
+font-weight:500;
+transition:.3s;
+}
+
+.nav-links li:hover{
+color:#00b894;
+}
+
+.icons{
+display:flex;
+gap:18px;
+font-size:20px;
+}
+
+.icons i{
+cursor:pointer;
+transition:.3s;
+}
+
+.icons i:hover{
+color:#00b894;
+transform:translateY(-3px);
+}
+
+/* HERO */
+.hero{
+position:relative;
+height:90vh;
+overflow:hidden;
+}
+
+.slide{
+position:absolute;
+width:100%;
+height:100%;
+background-size:cover !important;
+background-position:center !important;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+opacity:0;
+transition:1s;
+}
+
+.slide::before{
+content:'';
+position:absolute;
+inset:0;
+background:rgba(0,0,0,0.5);
+}
+
+.slide *{
+position:relative;
+z-index:2;
+}
+
+.slide.active{
+opacity:1;
+}
+
+.slide h1{
+font-size:85px;
+color:#fff;
+margin-bottom:15px;
+}
+
+.slide p{
+font-size:22px;
+color:#eee;
+margin-bottom:25px;
+}
+
+.slide button{
+box-shadow:0 10px 30px rgba(0,184,148,0.4);
+padding:14px 35px;
+border:none;
+border-radius:50px;
+background:#00b894;
+color:#fff;
+font-size:17px;
+cursor:pointer;
+transition:.4s;
+}
+
+.slide button:hover{
+background:#fff;
+color:#00b894;
+transform:scale(1.08);
+}
+
+.arrow{
+position:absolute;
+top:50%;
+transform:translateY(-50%);
+font-size:35px;
+background:rgba(255,255,255,0.2);
+width:60px;
+height:60px;
+display:flex;
+justify-content:center;
+align-items:center;
+border-radius:50%;
+color:#fff;
+cursor:pointer;
+z-index:5;
+}
+
+.left{left:20px;}
+.right{right:20px;}
+
+/* ABOUT */
+.about{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:50px;
+padding:100px 8%;
+align-items:center;
+}
+
+.about img{
+width:100%;
+border-radius:25px;
+box-shadow:0 20px 40px rgba(0,0,0,0.15);
+}
+
+.content-box h2{
+font-size:45px;
+margin-bottom:20px;
+}
+
+.content-box p{
+line-height:1.9;
+color:#555;
+margin-bottom:30px;
+}
+
+.content-box button{
+padding:14px 30px;
+border:none;
+background:#00b894;
+color:#fff;
+border-radius:40px;
+font-size:16px;
+cursor:pointer;
+}
+
+/* CATEGORY */
+.categories{
+padding:40px 8%;
+}
+
+.section-title{
+text-align:center;
+font-size:45px;
+margin-bottom:50px;
+}
+
+.category-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:25px;
+}
+
+.category-card{
+background:rgba(255,255,255,0.06);
+padding:40px;
+text-align:center;
+border-radius:25px;
+transition:.4s;
+box-shadow:0 10px 30px rgba(0,0,0,0.08);
+}
+
+.category-card:hover{
+transform:translateY(-15px) scale(1.03);
+background:linear-gradient(135deg,#00b894,#00cec9);
+box-shadow:0 20px 50px rgba(0,255,180,0.25);
+transform:translateY(-10px);
+background:#00b894;
+color:#fff;
+}
+
+.category-card i{
+font-size:45px;
+margin-bottom:20px;
+}
+
+/* PRODUCTS */
+.shop-section{
+padding:100px 8%;
+}
+
+.shop-container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:30px;
+}
+
+.product-card,.item-card{
+background:rgba(255,255,255,0.06);
+padding:20px;
+border-radius:25px;
+text-align:center;
+position:relative;
+overflow:hidden;
+transition:.5s;
+transform-style:preserve-3d;
+box-shadow:0 10px 30px rgba(0,0,0,0.08);
+}
+
+.product-card::before,.item-card::before{
+content:'';
+position:absolute;
+inset:0;
+background:linear-gradient(135deg,transparent,rgba(255,255,255,0.08),transparent);
+transform:translateX(-100%);
+transition:1s;
+}
+
+.product-card:hover::before,.item-card:hover::before{
+transform:translateX(100%);
+}
+
+.product-card:hover,.item-card:hover{
+transform:translateY(-15px) scale(1.02);
+background:rgba(255,255,255,0.1);
+border:1px solid rgba(0,255,180,0.25);
+box-shadow:0 20px 50px rgba(0,255,180,0.15);
+transform:translateY(-12px);
+box-shadow:0 20px 40px rgba(0,0,0,0.15);
+}
+
+.product-card img,.item-card img{
+width:100%;
+height:220px;
+object-fit:cover;
+border-radius:20px;
+transition:.5s;
+}
+
+.product-card:hover img,.item-card:hover img{
+transform:scale(1.08);
+}
+
+.product-card h3,.item-card h3{
+margin:15px 0 8px;
+font-size:24px;
+}
+
+.product-card p,.item-card p{
+color:#666;
+margin-bottom:15px;
+}
+
+.price{
+font-size:24px;
+font-weight:700;
+color:#00b894;
+display:block;
+margin-bottom:15px;
+}
+
+.product-card button,.item-card button{
+padding:12px 28px;
+border:none;
+border-radius:40px;
+background:linear-gradient(45deg,#00b894,#00cec9);
+color:#fff;
+cursor:pointer;
+font-size:15px;
+transition:.4s;
+}
+
+.product-card button:hover,.item-card button:hover{
+transform:scale(1.08);
+}
+
+/* TOP ITEMS */
+.top-items{
+padding:20px 8% 100px;
+}
+
+.items-container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:30px;
+}
+
+/* CART */
+.cart-popup{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,0.6);
+display:none;
+justify-content:center;
+align-items:center;
+z-index:2000;
+}
+
+.cart-box{
+background:#0f172a;
+width:95%;
+max-width:500px;
+padding:30px;
+border-radius:25px;
+animation:popup .4s ease;
+}
+
+@keyframes popup{
+from{transform:scale(.7);opacity:0;}
+to{transform:scale(1);opacity:1;}
+}
+
+.cart-header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:20px;
+}
+
+.cart-header span{
+font-size:24px;
+cursor:pointer;
+}
+
+.cart-item{
+display:flex;
+gap:15px;
+align-items:center;
+margin-bottom:20px;
+}
+
+.cart-item img{
+width:90px;
+height:90px;
+object-fit:cover;
+border-radius:15px;
+}
+
+.cart-summary p,.cart-summary h3{
+display:flex;
+justify-content:space-between;
+margin:10px 0;
+}
+
+.cart-box input{
+width:100%;
+padding:14px;
+margin-top:12px;
+border-radius:12px;
+border:1px solid #ccc;
+}
+
+.order-btn{
+width:100%;
+padding:15px;
+border:none;
+background:#00b894;
+color:#fff;
+margin-top:20px;
+border-radius:40px;
+font-size:16px;
+cursor:pointer;
+}
+
+/* TOAST */
+.toast{
+position:fixed;
+top:100px;
+right:20px;
+background:#00b894;
+color:#fff;
+padding:16px 25px;
+border-radius:12px;
+font-weight:600;
+transform:translateX(300px);
+transition:.5s;
+z-index:5000;
+}
+
+.toast.show{
+transform:translateX(0);
+}
+
+/* FOOTER */
+.footer{
+background:#111;
+color:#fff;
+padding:60px 8%;
+text-align:center;
+}
+
+.footer h2{
+margin-bottom:15px;
+}
+
+.footer-icons{
+margin-top:20px;
+display:flex;
+justify-content:center;
+gap:20px;
+font-size:22px;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+.about{
+grid-template-columns:1fr;
+}
+
+.nav-links{
+display:none;
+}
+
+.slide h1{
+font-size:45px;
+}
+}
+</style>
+</head>
+<body>
+
+<div class="cursor-light"></div>
+
+<div class="toast" id="toast">✅ Product Added To Cart</div>
+
+<div class="top-bar">
+<div>Care Pharma - Your Health Partner</div>
+<div>📞 0300-6655742</div>
+</div>
+
+<div class="navbar">
+<div class="logo">💊 Care Pharma</div>
+
+<ul class="nav-links">
+<li>Home</li>
+<li>Shop</li>
+<li>Categories</li>
+<li>Contact</li>
+</ul>
+
+<div class="icons">
+<i class="fa-solid fa-magnifying-glass"></i>
+<i class="fa-solid fa-cart-shopping"></i>
+<i class="fa-solid fa-user"></i>
+</div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+
+<div class="arrow left" onclick="prevSlide()">❮</div>
+<div class="arrow right" onclick="nextSlide()">❯</div>
+
+<div class="slide active" style="background:url('https://images.unsplash.com/photo-1587854692152-cbe660dbde88?q=80&w=1600&auto=format&fit=crop');">
+<h1>Best Medicines</h1>
+<p>Your Health Our Priority</p>
+<button>Shop Now</button>
+</div>
+
+<div class="slide" style="background:url('https://images.unsplash.com/photo-1471864190281-a93a3070b6de?q=80&w=1600&auto=format&fit=crop');">
+<h1>Big Discount</h1>
+<p>Up To 50% OFF</p>
+<button>Buy Now</button>
+</div>
+
+<div class="slide" style="background:url('https://images.unsplash.com/photo-1576091160550-2173dba999ef?q=80&w=1600&auto=format&fit=crop');">
+<h1>Fast Delivery</h1>
+<p>All Over Pakistan</p>
+<button>Order Now</button>
+</div>
+
+</div>
+
+<!-- ABOUT -->
+<div class="about">
+<div>
+<img src="tariq 3.jpg">
+</div>
+
+<div class="content-box">
+<h2>About Care Pharma</h2>
+<p>
+Care Pharma is a modern healthcare platform providing safe, affordable, and trusted medicines with premium customer support and fast delivery across Pakistan.
+</p>
+<button>Learn More</button>
+</div>
+</div>
+
+<!-- CATEGORIES -->
+<section class="categories">
+<h2 class="section-title">Categories</h2>
+
+<div class="category-grid">
+<div class="category-card">
+<i class="fa-solid fa-capsules"></i>
+<h3>Tablets</h3>
+</div>
+
+<div class="category-card">
+<i class="fa-solid fa-syringe"></i>
+<h3>Syrups</h3>
+</div>
+
+<div class="category-card">
+<i class="fa-solid fa-heart-pulse"></i>
+<h3>Vitamins</h3>
+</div>
+
+<div class="category-card">
+<i class="fa-solid fa-kit-medical"></i>
+<h3>First Aid</h3>
+</div>
+</div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="shop-section">
+<h2 class="section-title">Premium Medicines</h2>
+
+<div class="shop-container">
+
+<div class="product-card">
+<img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?q=80&w=1200&auto=format&fit=crop">
+<h3>Paracetamol</h3>
+<p>Pain Relief Medicine</p>
+<span class="price">Rs.250</span>
+<button>Add To Cart</button>
+</div>
+
+<div class="product-card">
+<img src="https://images.unsplash.com/photo-1603398938378-e54eab446dde?q=80&w=1200&auto=format&fit=crop">
+<h3>Vitamin C</h3>
+<p>Boost Immunity</p>
+<span class="price">Rs.450</span>
+<button>Add To Cart</button>
+</div>
+
+<div class="product-card">
+<img src="https://images.unsplash.com/photo-1628771065518-0d82f1938462?q=80&w=1200&auto=format&fit=crop">
+<h3>Antibiotic</h3>
+<p>Infection Treatment</p>
+<span class="price">Rs.650</span>
+<button>Add To Cart</button>
+</div>
+
+<div class="product-card">
+<img src="tariq 1.jpeg">
+<h3>Thermometer</h3>
+<p>Temperature Check</p>
+<span class="price">Rs.950</span>
+<button>Add To Cart</button>
+</div>
+
+</div>
+</section>
+
+<!-- TOP ITEMS -->
+<section class="top-items">
+<h2 class="section-title">Trending Products</h2>
+
+<div class="items-container">
+
+<div class="item-card">
+<img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=1200&auto=format&fit=crop">
+<h3>Premium Perfume</h3>
+<p>Long Lasting Fragrance</p>
+<span class="price">Rs.3200</span>
+<button>Add To Cart</button>
+</div>
+
+<div class="item-card">
+<img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?q=80&w=1200&auto=format&fit=crop">
+<h3>Health Kit</h3>
+<p>Daily Care Essentials</p>
+<span class="price">Rs.1800</span>
+<button>Add To Cart</button>
+</div>
+
+</div>
+</section>
+
+<!-- CART -->
+<div class="cart-popup" id="cartPopup">
+<div class="cart-box">
+
+<div class="cart-header">
+<h2>CASH ON DELIVERY</h2>
+<span onclick="closeCart()">✖</span>
+</div>
+
+<div class="cart-item">
+<img id="cartImg" src="">
+<div>
+<h3 id="cartProduct">Product</h3>
+<p id="cartPrice">Rs.0</p>
+</div>
+</div>
+
+<div class="cart-summary">
+<p>Subtotal <span id="subtotal">Rs.0</span></p>
+<p>Shipping <span>Free</span></p>
+<h3>Total <span id="total">Rs.0</span></h3>
+</div>
+
+<input type="text" placeholder="Full Name">
+<input type="text" placeholder="Phone Number">
+<input type="text" placeholder="Complete Address">
+<input type="text" placeholder="City">
+
+<button class="order-btn">COMPLETE ORDER</button>
+
+</div>
+</div>
+
+<!-- WHY CHOOSE US -->
+<section class="categories">
+<h2 class="section-title">Why Choose Us</h2>
+
+<div class="category-grid">
+
+<div class="category-card">
+<i class="fa-solid fa-truck-fast"></i>
+<h3>Fast Delivery</h3>
+<p style="margin-top:15px;color:#cbd5e1;line-height:1.8;">Get your medicines delivered quickly all over Pakistan with safe packaging.</p>
+</div>
+
+<div class="category-card">
+<i class="fa-solid fa-certificate"></i>
+<h3>Certified Medicines</h3>
+<p style="margin-top:15px;color:#cbd5e1;line-height:1.8;">We provide trusted and original medicines from certified suppliers.</p>
+</div>
+
+<div class="category-card">
+<i class="fa-solid fa-headset"></i>
+<h3>24/7 Support</h3>
+<p style="margin-top:15px;color:#cbd5e1;line-height:1.8;">Our healthcare support team is always available for customer guidance.</p>
+</div>
+
+<div class="category-card">
+<i class="fa-solid fa-shield-heart"></i>
+<h3>Secure Service</h3>
+<p style="margin-top:15px;color:#cbd5e1;line-height:1.8;">Your data and orders stay fully protected with secure systems.</p>
+</div>
+
+</div>
+</section>
+
+<!-- FAST DELIVERY SECTION -->
+<section class="about" style="padding-top:20px;">
+
+<div class="content-box">
+<h2>Fast Medicine Delivery</h2>
+<p>
+Care Pharma offers lightning fast delivery service with secure packaging and trusted delivery partners. Order your healthcare products online and receive them quickly at your doorstep.
+</p>
+<button>Order Now</button>
+</div>
+
+<div>
+<img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?q=80&w=1200&auto=format&fit=crop">
+</div>
+
+</section>
+
+<!-- CLIENT REVIEWS -->
+<section class="top-items">
+<h2 class="section-title">Client Reviews</h2>
+
+<div class="items-container">
+
+<div class="item-card">
+<img src="https://randomuser.me/api/portraits/men/32.jpg" style="width:120px;height:120px;border-radius:50%;margin:auto;object-fit:cover;">
+<h3>Ali Hassan</h3>
+<p style="line-height:1.8;">Amazing pharmacy service with very fast delivery and genuine medicines. Highly recommended.</p>
+<span class="price">★★★★★</span>
+</div>
+
+<div class="item-card">
+<img src="https://randomuser.me/api/portraits/women/44.jpg" style="width:120px;height:120px;border-radius:50%;margin:auto;object-fit:cover;">
+<h3>Fatima Noor</h3>
+<p style="line-height:1.8;">Professional support and premium quality products. The website experience is very smooth.</p>
+<span class="price">★★★★★</span>
+</div>
+
+<div class="item-card">
+<img src="https://randomuser.me/api/portraits/men/76.jpg" style="width:120px;height:120px;border-radius:50%;margin:auto;object-fit:cover;">
+<h3>Usman Tariq</h3>
+<p style="line-height:1.8;">Best online pharmacy in Pakistan with secure ordering system and fast customer care.</p>
+<span class="price">★★★★★</span>
+</div>
+
+</div>
+</section>
+
+<!-- EXTRA PRODUCTS -->
+<section class="shop-section">
+<h2 class="section-title">Featured Products</h2>
+
+<div class="shop-container">
+
+<div class="product-card">
+<img src="https://images.unsplash.com/photo-1607619056574-7b8d3ee536b2?q=80&w=1200&auto=format&fit=crop">
+<h3>Omega 3</h3>
+<p>Heart Health Support</p>
+<span class="price">Rs.1200</span>
+<button>Add To Cart</button>
+</div>
+
+<div class="product-card">
+<img src="https://images.unsplash.com/photo-1584017911766-d451b3d0e843?q=80&w=1200&auto=format&fit=crop">
+<h3>Face Wash</h3>
+<p>Fresh Skin Care</p>
+<span class="price">Rs.850</span>
+<button>Add To Cart</button>
+</div>
+
+<div class="product-card">
+<img src="tariq 2.jpeg">
+<h3>Blood Pressure Monitor</h3>
+<p>Smart Health Device</p>
+<span class="price">Rs.4500</span>
+<button>Add To Cart</button>
+</div>
+
+<div class="product-card">
+<img src="https://images.unsplash.com/photo-1628771065518-0d82f1938462?q=80&w=1200&auto=format&fit=crop">
+<h3>Protein Powder</h3>
+<p>Body Strength Formula</p>
+<span class="price">Rs.5200</span>
+<button>Add To Cart</button>
+</div>
+
+<div class="product-card">
+<img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?q=80&w=1200&auto=format&fit=crop">
+<h3>Digital Glucometer</h3>
+<p>Diabetes Monitoring</p>
+<span class="price">Rs.3300</span>
+<button>Add To Cart</button>
+</div>
+
+<div class="product-card">
+<img src="https://images.unsplash.com/photo-1573883431205-98b5f10aaedb?q=80&w=1200&auto=format&fit=crop">
+<h3>Hair Oil</h3>
+<p>Natural Hair Care</p>
+<span class="price">Rs.990</span>
+<button>Add To Cart</button>
+</div>
+
+</div>
+</section>
+
+<!-- FOOTER -->
+<div class="footer">
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:40px;text-align:left;margin-bottom:50px;">
+
+<div>
+<h2 style="margin-bottom:20px;color:#00e6b8;">Care Pharma</h2>
+<p style="line-height:1.9;color:#aaa;">
+Premium online pharmacy providing trusted medicines, healthcare products, and fast delivery all over Pakistan.
+</p>
+</div>
+
+<div>
+<h2 style="margin-bottom:20px;color:#00e6b8;">Quick Links</h2>
+<p style="margin:12px 0;color:#ccc;cursor:pointer;">Home</p>
+<p style="margin:12px 0;color:#ccc;cursor:pointer;">Shop</p>
+<p style="margin:12px 0;color:#ccc;cursor:pointer;">Categories</p>
+<p style="margin:12px 0;color:#ccc;cursor:pointer;">Contact</p>
+</div>
+
+<div>
+<h2 style="margin-bottom:20px;color:#00e6b8;">Contact Info</h2>
+<p style="margin:12px 0;color:#ccc;">📞 0300-6655742</p>
+<p style="margin:12px 0;color:#ccc;">📍 Faisalabad, Pakistan</p>
+<p style="margin:12px 0;color:#ccc;">✉ carepharma@gmail.com</p>
+</div>
+
+<div>
+<h2 style="margin-bottom:20px;color:#00e6b8;">Newsletter</h2>
+<input type="email" placeholder="Enter Your Email" style="width:100%;padding:14px;border:none;border-radius:40px;background:#1e293b;color:#fff;margin-bottom:15px;">
+<button style="padding:14px 25px;border:none;border-radius:40px;background:#00b894;color:#fff;cursor:pointer;width:100%;">Subscribe</button>
+</div>
+
+</div>
+
+<hr style="border-color:rgba(255,255,255,0.1);margin-bottom:30px;">
+<h2>Care Pharma</h2>
+<p>Your Health Our Priority</p>
+
+<div class="footer-icons">
+<i class="fa-brands fa-facebook"></i>
+<i class="fa-brands fa-instagram"></i>
+<i class="fa-brands fa-whatsapp"></i>
+</div>
+</div>
+
+<script>
+
+// HERO SLIDER
+let slides=document.querySelectorAll('.slide');
+let index=0;
+
+function showSlide(i){
+slides.forEach(slide=>slide.classList.remove('active'));
+slides[i].classList.add('active');
+}
+
+function nextSlide(){
+index=(index+1)%slides.length;
+showSlide(index);
+}
+
+function prevSlide(){
+index=(index-1+slides.length)%slides.length;
+showSlide(index);
+}
+
+setInterval(nextSlide,4000);
+
+// CURSOR LIGHT
+const light=document.querySelector('.cursor-light');
+
+document.addEventListener('mousemove',(e)=>{
+light.style.left=e.clientX+'px';
+light.style.top=e.clientY+'px';
+});
+
+// TILT EFFECT
+const cards=document.querySelectorAll('.product-card,.item-card');
+
+cards.forEach(card=>{
+card.addEventListener('mousemove',(e)=>{
+const rect=card.getBoundingClientRect();
+const x=e.clientX-rect.left;
+const y=e.clientY-rect.top;
+
+const centerX=rect.width/2;
+const centerY=rect.height/2;
+
+const rotateX=((y-centerY)/25)*-1;
+const rotateY=(x-centerX)/25;
+
+card.style.transform=`rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.04)`;
+});
+
+card.addEventListener('mouseleave',()=>{
+card.style.transform='rotateX(0) rotateY(0) scale(1)';
+});
+});
+
+// CART SYSTEM
+const cartPopup=document.getElementById('cartPopup');
+const productName=document.getElementById('cartProduct');
+const productPrice=document.getElementById('cartPrice');
+const subtotal=document.getElementById('subtotal');
+const total=document.getElementById('total');
+const cartImg=document.getElementById('cartImg');
+const toast=document.getElementById('toast');
+
+
+document.querySelectorAll('.product-card button,.item-card button').forEach(btn=>{
+
+btn.addEventListener('click',()=>{
+
+let card=btn.parentElement;
+let name=card.querySelector('h3').innerText;
+let price=card.querySelector('.price').innerText;
+let image=card.querySelector('img').src;
+
+productName.innerText=name;
+productPrice.innerText=price;
+subtotal.innerText=price;
+total.innerText=price;
+cartImg.src=image;
+
+cartPopup.style.display='flex';
+
+// TOAST
+toast.classList.add('show');
+
+setTimeout(()=>{
+toast.classList.remove('show');
+},2500);
+
+});
+
+});
+
+function closeCart(){
+cartPopup.style.display='none';
+}
+
+
+// DARK MODE
+const darkBtn=document.createElement('div');
+darkBtn.innerHTML='🌙';
+darkBtn.style.position='fixed';
+darkBtn.style.bottom='20px';
+darkBtn.style.right='20px';
+darkBtn.style.width='60px';
+darkBtn.style.height='60px';
+darkBtn.style.background='#111';
+darkBtn.style.color='#fff';
+darkBtn.style.borderRadius='50%';
+darkBtn.style.display='flex';
+darkBtn.style.justifyContent='center';
+darkBtn.style.alignItems='center';
+darkBtn.style.fontSize='24px';
+darkBtn.style.cursor='pointer';
+darkBtn.style.zIndex='9999';
+darkBtn.style.boxShadow='0 10px 25px rgba(0,0,0,0.3)';
+document.body.appendChild(darkBtn);
+
+let dark=false;
+
+darkBtn.onclick=()=>{
+dark=!dark;
+
+if(dark){
+document.body.style.background='#0f172a';
+document.body.style.color='#fff';
+document.querySelectorAll('.product-card,.item-card,.category-card,.cart-box').forEach(el=>{
+el.style.background='#1e293b';
+el.style.color='#fff';
+});
+
+document.querySelectorAll('p').forEach(p=>{
+p.style.color='#cbd5e1';
+});
+
+navbar.style.background='rgba(15,23,42,0.8)';
+darkBtn.innerHTML='☀️';
+}else{
+location.reload();
+}
+}
+
+// SEARCH SYSTEM
+const searchBox=document.createElement('input');
+searchBox.placeholder='Search medicines...';
+searchBox.style.padding='12px 20px';
+searchBox.style.border='none';
+searchBox.style.borderRadius='40px';
+searchBox.style.background='#f1f5f9';
+searchBox.style.outline='none';
+searchBox.style.width='220px';
+searchBox.style.marginRight='15px';
+
+const navbar=document.querySelector('.navbar');
+navbar.insertBefore(searchBox,navbar.querySelector('.icons'));
+
+searchBox.addEventListener('keyup',()=>{
+let value=searchBox.value.toLowerCase();
+
+cards.forEach(card=>{
+let text=card.innerText.toLowerCase();
+card.style.display=text.includes(value)?'block':'none';
+});
+});
+
+// ADVANCED SCROLL ANIMATION
+window.addEventListener('scroll',()=>{
+
+let reveals=document.querySelectorAll('.product-card,.item-card,.category-card,.content-box,.about img');
+
+reveals.forEach((el,index)=>{
+
+let windowHeight=window.innerHeight;
+let top=el.getBoundingClientRect().top;
+
+if(top<windowHeight-100){
+el.style.opacity='1';
+el.style.transform='translateY(0) scale(1)';
+}else{
+el.style.opacity='0';
+el.style.transform='translateY(80px) scale(.9)';
+}
+
+});
+});
+
+// SCROLL ANIMATION
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.style.opacity='1';
+entry.target.style.transform='translateY(0)';
+}
+});
+});
+
+document.querySelectorAll('.product-card,.item-card,.category-card,.about img,.content-box').forEach(el=>{
+el.style.opacity='0';
+el.style.transform='translateY(40px)';
+el.style.transition='1s';
+observer.observe(el);
+});
+
+// WHATSAPP BUTTON
+const whatsapp=document.createElement('a');
+whatsapp.href='https://wa.me/923006655742';
+whatsapp.innerHTML='<i class="fa-brands fa-whatsapp"></i>';
+whatsapp.style.position='fixed';
+whatsapp.style.left='20px';
+whatsapp.style.bottom='20px';
+whatsapp.style.width='65px';
+whatsapp.style.height='65px';
+whatsapp.style.background='#25D366';
+whatsapp.style.color='#fff';
+whatsapp.style.display='flex';
+whatsapp.style.justifyContent='center';
+whatsapp.style.alignItems='center';
+whatsapp.style.borderRadius='50%';
+whatsapp.style.fontSize='32px';
+whatsapp.style.textDecoration='none';
+whatsapp.style.zIndex='9999';
+whatsapp.style.boxShadow='0 10px 25px rgba(0,0,0,0.3)';
+document.body.appendChild(whatsapp);
+
+</script>
+
+</body>
+</html>
+```
